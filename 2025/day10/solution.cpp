@@ -11,8 +11,12 @@ struct Machine {
     int num_digits;
     int target;
     vector<int> buttons;
+    vector<int> joltages;
 };
 
+/**
+ * Parse something like "...#." into 0x00010
+ */
 int parse_target(string piece) {
     int target = 0;
     for (int i = 0; i < piece.length(); i++) {
@@ -29,6 +33,8 @@ int parse_target(string piece) {
 }
 
 /**
+ * Parse something like "0,4" into "#...#" and then into 0x10001
+ *
  * Bitwise cheat sheet ..
  * 0001 1
  * 0010 2
@@ -60,6 +66,16 @@ int parse_button(int num_digits, string piece) {
     return parse_target(bits_str);
 }
 
+vector<int> parse_joltages(string piece) {
+    string joltage_str;
+    vector<int> joltages;
+    stringstream ss(piece);
+    while (getline(ss, joltage_str, ',')) {
+        joltages.push_back(stoi(joltage_str));
+    }
+    return joltages;
+}
+
 /**
  * Example:
  * [.##.] (3) (1,3) (2) (2,3) (0,2) (0,1) {3,5,4,7}
@@ -78,14 +94,14 @@ Machine parse_machine(string line) {
     getline(ss, piece, ' ');
     int num_digits = piece.length();
     int target = parse_target(piece);
-    Machine m = {line, num_digits, target, {}};
+    Machine m = {line, num_digits, target, {}, {}};
     getline(ss, piece_last, ' ');
     while (getline(ss, piece, ' ')) {
         int button = parse_button(num_digits, piece_last);
         m.buttons.push_back(button);
         piece_last = piece;
     }
-    // TODO: joltage from piece
+    m.joltages = parse_joltages(piece_last);
     return m;
 }
 
@@ -94,7 +110,12 @@ void print_machine(Machine m) {
     for (int button : m.buttons) {
         cout << button << ",";
     }
+    cout << "} joltages={";
+    for (int joltage : m.joltages) {
+        cout << joltage << ",";
+    }
     cout << "}" << endl;
+
 }
 
 // Toggling:
@@ -159,11 +180,25 @@ int solution1() {
 
 
 int solution2() {
-    return 0;
+    int total_presses = 0;
+    string line;
+    while (getline(cin, line)) {
+        Machine m = parse_machine(line);
+        print_machine(m);
+        // for (int num_presses = 0; ; num_presses++) {
+        //     cout << "attempting to solve in " << num_presses << " presses ..." << endl;
+        //     vector<int> buttons;
+        //     if (solve_in_num_presses(m, num_presses, 0, buttons)) {
+        //         total_presses += num_presses;
+        //         break;
+        //     }
+        // }
+    }
+    return total_presses;
 }
 
 int main() {
-    cout << solution1() << endl;
-    // cout << solution2() << endl;
+    // cout << solution1() << endl;
+    cout << solution2() << endl;
     return 0;
 }

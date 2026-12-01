@@ -2,17 +2,15 @@
 
 ## Usage
 
+`DAY` defaults to today's day of the month (e.g. `day01` on Dec 1), so on the day itself you can leave it off. Pass `DAY=dayXX` to work on a different day.
+
 ```
-$ make DAY=day01 new
+$ make new               # create today's day directory
 Created new day directory: day01
-```
-
-`DAY` is required for everything except `new` (which defaults to today's day).
-
-```
-$ make DAY=day01 test    # build and run with input-test.txt
-$ make DAY=day01 run     # build and run with input.txt
-$ make DAY=day01 debug   # build with sanitizers (ASan + UBSan), run with input-test.txt
+$ make test              # build and run with input-test.txt
+$ make run               # build and run with input.txt
+$ make debug             # build with sanitizers (ASan + UBSan), run with input-test.txt
+$ make DAY=day05 run     # explicit day
 $ make clean             # remove all compiled a.out files
 $ make help
 ```

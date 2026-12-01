@@ -20,3 +20,8 @@ $ make help
 Builds use `-std=c++17 -Wall -Wextra -O2`. Override with e.g. `make CXXFLAGS=-O0 DAY=day01 run`.
 
 ## Days (SPOILER ALERT!)
+
+### --- Day 1: Dusty Shed ---
+
+Searching for common/uncommon IDs in a list of ints
+

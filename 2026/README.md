@@ -23,3 +23,7 @@ Builds use `-std=c++17 -Wall -Wextra -O2`. Override with e.g. `make CXXFLAGS=-O0
 
 Searching for common/uncommon IDs in a list of ints
 
+### --- Day 2: Fulminating Farmland ---
+
+Prob overcomplicating (for fun), but a stateful machine
+

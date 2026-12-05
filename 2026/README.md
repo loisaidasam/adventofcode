@@ -27,3 +27,7 @@ Searching for common/uncommon IDs in a list of ints
 
 Prob overcomplicating (for fun), but a stateful machine, optimization via greedy method
 
+### --- Day 3: Foggy Forest ---
+
+2D forests - looking for grid-aligned squares, and then ... rotation?
+

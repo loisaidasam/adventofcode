@@ -31,3 +31,23 @@ Prob overcomplicating (for fun), but a stateful machine, optimization via greedy
 
 2D forests - looking for grid-aligned squares, and then ... rotation?
 
+```
+#...#
+.....
+.....
+.....
+#...#
+```
+
+### --- Day 4: Perilous Pier ---
+
+Barcode instructions
+
+```
+rgbrgbrgbr
+?rv
+o??v???y
+??bg?v??
+??b?????
+???
+```

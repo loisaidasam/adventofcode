@@ -25,5 +25,5 @@ Searching for common/uncommon IDs in a list of ints
 
 ### --- Day 2: Fulminating Farmland ---
 
-Prob overcomplicating (for fun), but a stateful machine
+Prob overcomplicating (for fun), but a stateful machine, optimization via greedy method
 

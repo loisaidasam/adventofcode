@@ -51,3 +51,12 @@ o??v???y
 ??b?????
 ???
 ```
+
+### --- Day 5: Rhythmic Factory ---
+
+Button pressing, state machine, combinations.
+
+```
+[9] [*9] [/2] [1->9] [oct] [bksp]
+```
+

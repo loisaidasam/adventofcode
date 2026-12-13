@@ -60,3 +60,20 @@ Button pressing, state machine, combinations.
 [9] [*9] [/2] [1->9] [oct] [bksp]
 ```
 
+### --- Day 6: Obscured Airfield ---
+
+Adjacency matrices, grid traversal, BFS
+
+Unoptimized solution for part 1 takes ~17s:
+
+```
+:) chewbacca:~/Source/adventofcode/2026$ time make DAY=day06 run
+c++ -std=c++17 -Wall -Wextra -O2 -o day06/a.out day06/solution.cpp
+./day06/a.out < day06/input.txt
+4 corners: 1537 368 1181 42 
+1591
+
+real	0m16.937s
+user	0m14.176s
+sys	0m0.437s
+```

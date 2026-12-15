@@ -77,3 +77,7 @@ real	0m16.937s
 user	0m14.176s
 sys	0m0.437s
 ```
+
+### --- Day 7: Lava Flows ---
+
+Dependency resolution, trees

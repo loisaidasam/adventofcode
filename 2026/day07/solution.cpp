@@ -182,12 +182,17 @@ string solution1() {
     return i.resolve_deps("SHOVEL");
 }
 
-int solution2() {
-    return 0;
+string solution2() {
+    Instructions i;
+    i.read_instructions();
+    // JBH is between X and WMJVQ
+    cout << i.resolve_deps("JBH") << endl;
+    cout << i.resolve_deps("WMJVQ") << endl;
+    return "";
 }
 
 int main() {
-    cout << solution1() << endl;
-    // cout << solution2() << endl;
+    // cout << solution1() << endl;
+    cout << solution2() << endl;
     return 0;
 }

@@ -10,6 +10,8 @@
 using namespace std;
 
 
+const bool VERBOSE = true;
+
 class Point {
     public:
         int x;
@@ -41,7 +43,9 @@ class Instructions {
          * A is at 10606,13707
          */
         void handle_is_at(vector<string> tokens) {
-            // cout << "handle_is_at(" << tokens[0] << ")" << endl;
+            if (VERBOSE) {
+                cout << "handle_is_at(" << tokens[0] << ")" << endl;
+            }
             int x, y;
             char comma;
             istringstream iss(tokens[3]);
@@ -54,7 +58,9 @@ class Instructions {
          * D is between E and B
          */
         void handle_is_between(vector<string> tokens) {
-            // cout << "handle_is_between(" << tokens[0] << ")" << endl;
+            if (VERBOSE) {
+                cout << "handle_is_between(" << tokens[0] << ")" << endl;
+            }
             Point p1 = coords[tokens[3]];
             Point p2 = coords[tokens[5]];
             int x = (p1.x + p2.x) / 2;
@@ -66,7 +72,9 @@ class Instructions {
          * C is -91,+60 from D
          */
         void handle_is_from(vector<string> tokens) {
-            // cout << "handle_is_from(" << tokens[0] << ")" << endl;
+            if (VERBOSE) {
+                cout << "handle_is_from(" << tokens[0] << ")" << endl;
+            }
             Point p = coords[tokens[4]];
             int x, y;
             char comma;
@@ -93,16 +101,15 @@ class Instructions {
             }
         }
 
-        string resolve_deps() {
+        string resolve_deps(string target) {
             queue<string> to_resolve;
-            to_resolve.push("SHOVEL");
-            // TODO: If this gets complicated (multiple paths), then just check
-            // here for full resolution of "SHOVEL", or coords.count("SHOVEL")
-            // while (to_resolve.size()) {
-            while (! coords.count("SHOVEL")) {
+            to_resolve.push(target);
+            while (! coords.count(target)) {
                 string location = to_resolve.front();
                 to_resolve.pop();
-                // cout << "Resolve: " << location << " - q.size()=" << to_resolve.size() << endl;
+                if (VERBOSE) {
+                    cout << "Resolve: " << location << " - q.size()=" << to_resolve.size() << endl;
+                }
                 // Already resolved this one
                 if (coords.count(location)) {
                     // cout << "Already resolved" << endl;
@@ -160,7 +167,7 @@ class Instructions {
                     to_resolve.push(location);
                 }
             }
-            return coords["SHOVEL"].to_string();
+            return coords[target].to_string();
         }
 
     private:
@@ -172,7 +179,7 @@ class Instructions {
 string solution1() {
     Instructions i;
     i.read_instructions();
-    return i.resolve_deps();
+    return i.resolve_deps("SHOVEL");
 }
 
 int solution2() {

@@ -80,4 +80,8 @@ sys	0m0.437s
 
 ### --- Day 7: Lava Flows ---
 
-Dependency resolution, trees
+Dependency resolution, trees.
+
+### --- Day 8: Word Pass ---
+
+Iterative string manipulation, kind of a break from recent days.

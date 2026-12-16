@@ -84,4 +84,6 @@ Dependency resolution, trees.
 
 ### --- Day 8: Word Pass ---
 
-Iterative string manipulation, kind of a break from recent days.
+Iterative string manipulation.
+
+Part 2 will require actually finding a pattern, 10^14 is too long for a real string lol.

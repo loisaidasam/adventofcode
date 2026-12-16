@@ -15,25 +15,29 @@ class Password {
         }
 
         bool good() {
-            return (int) seed.size() >= password_start-1 + password_length;
+            return (long long) seed.size() >= password_start-1 + password_length;
         }
 
         string password() {
             return seed.substr(password_start-1, password_length);
         }
 
+        void part2_tweak() {
+            password_start += 100000000000000;
+        }
+
     private:
-        int N = 0;
+        long long N = 0;
 
         // // Test input
-        // string seed = "abcde";
-        // int password_start = 60;
-        // int password_length = 8;
+        string seed = "abcde";
+        long long password_start = 60;
+        long long password_length = 8;
 
         // Real input
-        string seed = "tqwjdmvk";
-        int password_start = 1622;
-        int password_length = 16;
+        // string seed = "tqwjdmvk";
+        // long long password_start = 1622;
+        // long long password_length = 16;
 };
 
 string solution1() {
@@ -44,12 +48,17 @@ string solution1() {
     return p.password();
 }
 
-int solution2() {
-    return 0;
+string solution2() {
+    Password p;
+    p.part2_tweak();
+    while (! p.good()) {
+        p.step();
+    }
+    return p.password();
 }
 
 int main() {
-    cout << solution1() << endl;
-    // cout << solution2() << endl;
+    // cout << solution1() << endl;
+    cout << solution2() << endl;
     return 0;
 }
